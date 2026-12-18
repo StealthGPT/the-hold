@@ -1,0 +1,4 @@
+detector,version,chapters,words,input_sha256,classification,human_probability_pct,human_segments,ai_segments,ai_assisted_segments,humanizer_flags,high_confidence_segments,medium_confidence_segments,input_file,result_file
+Pangram,4.1,1–12,31034,b944a2674023dd6b3b0f2b6f03d855081ff7779ae98070caeac49ab6ff6387ac,Human,,39,0,0,0,20,19,Prose.txt,Pangram.json
+GPTZero,5.0b,1–6,14918,ca4e1a301c8f041b331c49c208d437dac1e695aad26c5b342bc9c113e4791063,human,98.74,,,,,,,GPTZero/01-06.txt,GPTZero/01-06.json
+GPTZero,5.0b,7–12,16116,ffc4b8ff354766dd8b02b5c3918f5ff778ed95367e5976902053a127b883a2b5,human,99.37,,,,,,,GPTZero/07-12.txt,GPTZero/07-12.json

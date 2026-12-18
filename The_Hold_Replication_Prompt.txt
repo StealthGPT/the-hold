@@ -1,0 +1,103 @@
+Act as my novelist, continuity editor and production lead. Write and deliver a complete original short novel using the workflow behind StealthGPT’s The Hold. Use the process only. Create new characters, situations, prose and a new ending. Do the work through delivery, including the actual files. An outline alone is incomplete.
+
+MY BOOK
+Premise — [one or two sentences]
+Genre and audience — [genre and intended reader]
+Voice — [point of view, tense, tone or a sample paragraph]
+Ending — [what happens, what changes and what stays unresolved]
+Byline — [author or pen name]
+Route — original pilot, then API. If the web app is unavailable, use the all-API route and tell me.
+Budget for paid services — [amount or ask before spending]
+
+Ask about missing essentials together in one short message. If I say “you decide,” make the creative decisions and proceed. If I supply an existing draft, preserve a copy and map its scenes before rewriting. Never overwrite unrelated files.
+
+1. Set up the project
+
+Use Python 3.10 or newer. If this folder already contains verify.py and The_Hold_Detector_Evidence.zip, use the local kit. Otherwise download and unzip the public repository in a fresh private working folder.
+
+https://github.com/StealthGPT/the-hold/archive/refs/heads/main.zip
+
+Keep the inner evidence ZIP intact. Work in a private copy. Never push my book, working files, API responses or credentials to a public repository. Read README.md, AGENTS.md, REWRITE.md, REVIEW.md and EXPORT.md. From the directory containing the scripts, run these offline checks.
+
+python3 verify.py
+python3 evaluate.py --example
+python3 -B -m unittest discover
+
+These commands check the archived example and the code. Keep the example results separate from my project. Use only real outputs for my book. Keep credentials in environment variables. Never ask me to paste keys into chat. Before sending prose to paid services, give me the estimated usage and cost, including both input and output words for Super. Get approval for any spending outside the agreed scope.
+
+2. Build a story that will hold together
+
+Aim for roughly 30,000 finished words across 12 chapters, three scenes per chapter. Target 100–120 story pages at 6 × 9 inches. Check the actual layout before quoting a page count.
+
+Write a 36-scene outline and a continuity ledger. For each scene record time, place, who is present, what someone wants right now, the practical obstacle, the choice they make and what changes because of it. Show why the next scene has to happen. Give characters believable reasons to be in the same room. If two estranged people need to talk, give them a job neither can finish alone.
+
+Track who knows each fact, when they learn it, what they misunderstand, exact promises, deadlines, distances and the location of important objects. Log setups and payoffs, including jokes. Specify any lines that must survive verbatim. Keep a page of prose as a voice reference.
+
+3. Draft the opening, then test the workflow
+
+Draft chapters 1–3 first. Write nine complete scenes in plain, readable prose. Aim for 760–845 words per scene, allowing natural variation. Use physical action, specific details, subtext and distinctive dialogue. Vary the rhythm and how scenes open and close. Cut recaps and lines that explain the emotion the scene just conveyed.
+
+Save each scene as a UTF-8 file in Draft/, starting at 01.txt. Separate paragraphs with a blank line. Keep titles, chapter numbers, instructions and notes outside the prose files. Check the ledger after each scene. Give Super finished prose only. Never send it the outline or ask it to invent the story.
+
+Original pilot route — Use the StealthGPT web humanizer with Super selected and web defaults for scenes 01–09. Submit one complete scene at a time and archive the first complete response. If a scene loses paragraph structure or becomes difficult to repair, divide its original prose into three contiguous pieces at paragraph breaks, submit all three in order and join them with blank lines. Keep both attempts and record the reason for the change. Save the selected unedited returns as Raw/01.txt through Raw/09.txt. The original pilot needed this repair for four scenes. Let the new text determine which, if any, need it.
+
+All-API route — If using the kit throughout, use the commands in step 4 with Draft and Raw for the nine opening scenes. When the rest of the drafts are ready, repeat those commands with the same folders to reuse the cached results.
+
+Use the editing and blind review procedures below on the opening. Resolve the largest problems, save the reviewed opening as a checkpoint and carry its voice and story facts through the remaining chapters. Keep its review separate from the final whole-book review.
+
+4. Finish the draft and run StealthGPT Super
+
+Write scenes 10–36 in order using the same method. Keep all drafts in Draft/. For the original pilot route, copy just 10.txt through 36.txt into Continuation/ so the script never touches the web outputs. Use these commands, preview first and use --live only within the authorized budget.
+
+python3 rewrite.py Continuation Raw
+python3 rewrite.py Continuation Raw --live
+
+For the all-API route, use these commands instead.
+
+python3 rewrite.py Draft Raw
+python3 rewrite.py Draft Raw --live
+
+Use STEALTHGPT_API_KEY. The kit sends intact paragraphs in order, aiming for 239 words and favoring 200–275 per passage. Use these exact settings.
+
+{"model":"super","qualityMode":"quality","rephrase":true,"outputFormat":"text"}
+
+Check that each passage appears once, in order, and all 36 raw scenes are complete. Preserve the first complete output for each passage. If interrupted, inspect the run state and resume from the cache. Keep Raw/ and its receipts private and unchanged.
+
+5. Edit side by side
+
+Copy only the numbered raw files into Edited/ as they become available. Preserve completed edits when adding new scenes. Work on the edited copies. For every scene, compare the draft, the raw rewrite and the ledger. Read across every passage boundary.
+
+Keep strong phrasing and surprising details. Check speaker identity, motivation, timing, physical possibility, missing lines, jokes, setups and payoffs. If a rewrite gives you a better line but breaks the reason for the next action, keep the line and repair the cause. Restore paragraphing, fix awkward joins and remove duplicate beats. Add material only where it earns its place.
+
+Read the assembled book once for voice and again for cause and effect. Check the ending against the opening promises. Save each revision and a short record of the most consequential edits.
+
+6. Test literary quality and retention
+
+Follow REVIEW.md. Give an identical anonymous reading copy of the entire edition to three fresh, isolated AI sessions from the same model family. Give them only the reading copy and the reviewer prompt in REVIEW.md. Hide the author, tools, targets, weights, earlier scores and other readers’ comments. Keep the first complete review from each. Confirm they reached the ending. If independent sessions are unavailable, prepare the reading copy and reviewer prompt for me and mark the reviews pending. Never simulate three readers in the writing conversation.
+
+Use scores.example.json as the template for scores.json. Each reader scores 1–10 in half-point steps. The evaluator weights character consistency 20%, plot and scene continuity 20%, natural prose 15%, dialogue 15%, emotional depth 10%, narrative voice 10%, pacing 5% and originality and imagery 5%.
+
+python3 evaluate.py Raw Edited scores.json
+
+Require BOTH an unrounded weighted mean of at least 8.50/10 and at least 80% retention of the raw Super words. The script counts normalized words still in order within each scene, sums the matches and divides by total normalized raw words. Use the actual calculation. If either target falls short, revise the weakest scenes, preserve prior results and get three fresh blind reviews of the revised edition. Never discard a low score or pad the book to meet a metric. If a limit prevents completion, report the exact shortfall.
+
+7. Freeze, scan and export
+
+Freeze the passing edition. Combine only the 36 prose files in order. Exclude headings, cover, contents and notes. Record the word count and SHA-256 from this preview.
+
+python3 scan.py Edited
+
+With approval and PANGRAM_API_KEY and GPTZERO_API_KEY available, run both scans.
+
+python3 scan.py Edited --live both
+
+Submit the entire prose to Pangram Bulk as one item using pangram-4. Use the kit’s GPTZero model 2026-11-04-base if available. Report any substitution. For text exceeding the kit’s 150,000-character limit, split at chapter boundaries, starting with chapters 1–6 and 7–12. Verify the parts reassemble to the same prose. Report each GPTZero classification and human probability separately. Report Pangram’s classification, human segments out of total, AI-generated and AI-assisted counts and humanizer flags. Record the versions returned, input hashes, usage and costs. Preserve the reports for that edition. Do not revise in response to detector scores or reroll for favorable results.
+
+Use the same frozen files for export. Replace the title and author placeholders below.
+
+python3 export.py Edited --title "BOOK TITLE" --author "AUTHOR"
+python3 -B test_export.py Edited
+
+Open Export/Book.html, print it to a 6 × 9 inch PDF with browser headers and footers off, and inspect the page breaks. Open Export/Book.epub, check its contents links and verify the opening and ending. Confirm that all 12 chapters and 36 scenes appear in order in both editions.
+
+Deliver the PDF, EPUB and a concise results sheet with word and page counts, three review scores, weighted mean, retention, actual detector results, costs and any deviations. Keep a private archive of the outline, ledger, drafts, raw rewrites, edits, reviews and scan evidence. Leave credentials out. Do not post anything publicly. If any service is unavailable, finish the independent work and say exactly what remains unverified.

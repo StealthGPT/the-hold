@@ -1,0 +1,29 @@
+# Keep local manuscripts, keys, scan responses and other working files private.
+# Only the published kit belongs in this repository.
+/*
+!/book/
+/book/*
+!/.gitignore
+!/AGENTS.md
+!/EXPORT.md
+!/README.md
+!/REVIEW.md
+!/REWRITE.md
+!/The_Hold_Detector_Evidence.zip
+!/The_Hold_Detector_Results.csv
+!/The_Hold_Replication_Prompt.txt
+!/book/The_Hold_by_StealthGPT_Super.epub
+!/book/The_Hold_by_StealthGPT_Super.pdf
+!/check_text.py
+!/evaluate.py
+!/export.py
+!/rewrite.py
+!/scan.py
+!/scores.example.json
+!/test_evaluate.py
+!/test_export.py
+!/test_rewrite.py
+!/test_scan.py
+!/the-hold-scores.json
+!/verify.py
+!/.gitattributes
